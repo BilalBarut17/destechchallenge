@@ -4,6 +4,19 @@ from rest_framework import status
 from .services import AssistanceService
 
 
+class APIRootView(APIView):
+    """API kök sayfası - mevcut endpoint'leri listeler."""
+    def get(self, request):
+        return Response({
+            "message": "Destech Assistance API",
+            "endpoints": {
+                "create_request": "POST /api/requests/",
+                "complete_request": "POST /api/requests/<id>/complete/",
+                "cancel_request": "POST /api/requests/<id>/cancel/",
+            }
+        })
+
+
 class AssistanceRequestCreateView(APIView):
     def post(self, request):
         data = request.data
